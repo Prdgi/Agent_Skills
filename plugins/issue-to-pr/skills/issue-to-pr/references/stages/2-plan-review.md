@@ -33,9 +33,12 @@ backstop check around every reviewer run.
    approves the budget.
    HIGH: interview me about it with /grill-with-docs (or /grilling, or
    ask directly if neither is installed). Give me evidence, not
-   pre-selected answers.
+   pre-selected answers. Record each decision I make in the interview in
+   the decisions log, decided by "me in an interview", with the
+   evidence, notes and alternatives we discussed.
 6. Wait for my approval at any risk level. If I ask for changes, make
-   them and show me the plan again. Re-run a plan reviewer only if I ask
+   them and show me the plan again; record each change I made as a
+   decision, decided by "me at plan approval". Re-run a plan reviewer only if I ask
    for it, and count it against the budget.
 
 ## Exit checklist (print with evidence, copy into the ledger)

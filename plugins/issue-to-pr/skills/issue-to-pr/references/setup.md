@@ -5,13 +5,33 @@ allowed.
 
 ## Repo context
 Work these out from the repo. Don't assume any of them.
-- BASE: the default branch. Try
-  `git symbolic-ref --short refs/remotes/origin/HEAD` (drop "origin/"),
-  then `gh repo view --json defaultBranchRef`. If both fail, ask me.
-- BASE_SHA: `git fetch origin`, then `git rev-parse origin/BASE`. It is
-  fixed for the whole run: every diff, baseline and definition-of-done
-  copy uses it. If origin/BASE moves during the run, tell me at Stage 5;
-  never rebase or merge without my approval.
+- Own repo or contribution: if the repo is a fork (`gh repo view --json
+  isFork,parent`) or has an `upstream` remote, this run contributes to
+  the upstream project. Then UPSTREAM is that remote (add it as
+  `upstream` only with my approval), issues and PRs live in the upstream
+  repo, and the branch is pushed to my fork (`origin`). Otherwise
+  UPSTREAM is `origin`. Pass `--repo <owner>/<repo>` to `gh` whenever it
+  must act on the upstream repo.
+- BASE: the upstream default branch. Try
+  `git symbolic-ref --short refs/remotes/UPSTREAM/HEAD` (drop the remote
+  name), then `gh repo view <upstream> --json defaultBranchRef`. If both
+  fail, ask me.
+- BASE_SHA: `git fetch UPSTREAM`, then `git rev-parse UPSTREAM/BASE`. It
+  is fixed for the whole run: every diff, baseline and definition-of-done
+  copy uses it. If UPSTREAM/BASE moves during the run, tell me at
+  Stage 5; never rebase or merge without my approval.
+- Contribution rules, from CONTRIBUTING, the PR template, CI workflows
+  and the project's docs:
+  - sign-off (DCO, a `Signed-off-by` line) or a CLA
+  - commit message conventions
+  - a policy on AI-assisted contributions, including any disclosure it
+    asks for
+  - anything else contributors must do (e.g. `make amalgamate`, a
+    changelog entry)
+  If sign-off is required, ask me once whether to sign off commits in
+  this run as me, and record my answer. A `Signed-off-by` line is my
+  personal certification, so never add one without my confirmation. If
+  a CLA is required, tell me; signing it is mine to do.
 - Toolchain: C++ standard, build system and presets, build-directory
   convention, supported compilers and platforms.
 - Commands: full build, single-target build, full test suite, one test,
@@ -65,7 +85,10 @@ Create the ledger (see SKILL.md) and record ISSUES, BASE and BASE_SHA.
 
 ## Exit checklist (print with evidence, copy into the ledger)
 - [ ] Setup summary printed
+- [ ] Own repo or contribution: <which>; UPSTREAM, push remote
 - [ ] BASE and BASE_SHA: <values>
+- [ ] Contribution rules found: sign-off <required/not; my answer
+      quoted>, CLA, commit conventions, AI policy, other steps; or none
 - [ ] Working tree clean: <`git status` output>
 - [ ] Required tools present; optional skills found or fallback noted
 - [ ] Ledger created at <path>

@@ -9,7 +9,7 @@ Compare with the baseline in the ledger:
 - every check reported with its status (see Check statuses in SKILL.md)
 - `git status` clean; `git diff --stat BASE_SHA...HEAD` shows only files
   that belong to this change
-- whether origin/BASE has moved past BASE_SHA (report it; don't rebase)
+- whether UPSTREAM/BASE has moved past BASE_SHA (report it; don't rebase)
 
 ## Definition of done
 Check each item and record the evidence for each one you verified (e.g.
@@ -57,8 +57,13 @@ Read `references/pr-body.md` now, then show me, in one message:
 - the drafted PR title and body, built as `references/pr-body.md` says
 
 Then wait. Approvals are separate:
-- "Approve PR": push the branch and open the PR with the body shown, as
-  a draft unless I say ready. Never force-push.
+- "Approve PR": push the branch (to my fork when contributing
+  upstream) and open the PR against UPSTREAM/BASE with the body shown,
+  as a draft unless I say ready. Never force-push. Before pushing,
+  check that every commit follows the contribution rules found at setup
+  (sign-off if I confirmed it, commit conventions) and that the
+  project's required steps (e.g. regenerated files, changelog entry)
+  were done or are listed for me.
 - Each candidate issue is approved, or not, on its own.
 
 If I decline the PR, recommend what to do with the branch (keep it for

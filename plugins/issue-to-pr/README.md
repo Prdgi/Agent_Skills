@@ -119,6 +119,24 @@ conversation:
   followed by the model; they aren't enforced by code. Watch the first
   few runs, and treat the approval gate as a real review.
 
+## Contributing to other projects
+
+When the repository is a fork of another project, the skill works
+against the upstream project: issues and PRs live there, the base commit
+comes from upstream, and the branch is pushed to your fork. It reads the
+project's contribution rules (sign-off, CLA, commit conventions, any
+policy on AI-assisted contributions) and follows them. It asks before
+signing off commits as you. Before starting, it looks for existing PRs
+or claims on the issue and recommends helping there instead.
+
+## The PR description
+
+The PR is written for the reviewer: a few key points, what and why, the
+decisions worth a look (with evidence and alternatives in collapsed
+blocks), and the behaviours and acceptance criteria in collapsed blocks.
+The full record of the run stays with you, at the approval gate and in
+the ledger.
+
 ## Repository conventions (all optional)
 
 - **Definition of done:** if your contributing docs mark it like this,

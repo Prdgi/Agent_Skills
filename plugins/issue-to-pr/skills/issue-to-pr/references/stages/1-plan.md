@@ -36,6 +36,11 @@ Draft the plan. It must include:
   reached that way.
 - Approach: the chosen approach and at least one alternative, with a
   one-line reason it was rejected.
+- Decisions: every design choice a reviewer could question (it changes
+  existing behaviour, adds an assumption callers or custom types must
+  meet, or rejects a reasonable alternative), each with its evidence,
+  notes and rejected alternatives. Record them in the ledger's decisions
+  log, decided by "you in the plan".
 
 Don't show me the draft plan or ask me to approve it. Go straight to
 Stage 2: I see the plan only after the reviewers have refined it.

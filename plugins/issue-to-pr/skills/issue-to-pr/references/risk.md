@@ -53,7 +53,9 @@ any difference from the approved triggers, stop and show me:
   - Beyond the plan: the code does something the approved plan didn't
     call for. Option: undo that part so the diff stays within the plan.
   Give both options with their cost, recommend one, and wait.
-- An approved trigger no longer fires. Propose removing it. For each
+- An approved trigger no longer fires. Check every approved trigger
+  against the diff, one by one, every time you re-rate: don't wait to be
+  asked. Propose removing each that no longer fires. For each
   such trigger, quote its "Fires when" condition and show why the diff
   doesn't meet it, with evidence (file:line, the diff stat, or the
   absence of the relevant code), and say why that trigger's concern no
