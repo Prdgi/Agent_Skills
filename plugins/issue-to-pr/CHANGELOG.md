@@ -4,6 +4,19 @@ Versions follow semantic versioning: a minor version changes how the
 skill is invoked or what it asks of you; a patch version fixes or
 clarifies without changing that.
 
+## 0.8.0
+- Optional workflow data folder, `~/.issue-to-pr/<owner>/<repo>/` by
+  default, shared by every clone of a repository, for ledgers, PR-body
+  defaults and review stats. Asked once, with "Not now", "Not this
+  repo" and "Not any repo"; the last two are never asked again unless
+  the user asks. Falls back to `.git/issue-to-pr/`.
+- Review stats: each run appends per-goal results (runs, accepted and
+  rejected findings by severity, overturned findings, findings that led
+  to a user decision).
+- Setup checks how earlier PRs fared (merge, change requests, CI,
+  reverts) and records it against the review goal whose area it falls
+  in. Collected only, for a future adaptive budget option.
+
 ## 0.7.0
 - A third high-risk review option, C (small diff): no plan reviewers
   (the user reviews the plan) and one Sonnet plus one Opus reviewer at

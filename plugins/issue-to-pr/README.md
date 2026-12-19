@@ -92,16 +92,16 @@ Typical figures:
 For transparency, this is everything the plugin does outside the
 conversation:
 - **Commands:** `git` (fetch, branch, commit, worktree, diff, log,
-  status), `gh` (read issues and repository details; and only with your approval, create, edit,
+  status), `gh` (read issues, repository details and how earlier PRs fared; and only with your approval, create, edit,
   link or close issues and open a PR), and your repository's own build,
   test, formatter, linter, static-analysis, sanitizer, coverage and
   fuzzing commands as it finds them.
 - **Files:** source and test changes on the issue's branch, committed
   locally; a baseline worktree at the base commit, in a folder outside
   your repository, removed at the end of the run; a run-state ledger at
-  `.git/issue-to-pr/<issue>.md`, which is never committed, and which it
-  asks before deleting; and, if you choose to save them,
-  your PR-body section defaults at `.git/issue-to-pr/pr-body-defaults.md`.
+  a run-state ledger, PR-body section defaults (if you save them) and
+  review stats, all in the workflow data folder (see below), never
+  committed; it asks before deleting a ledger.
 - **Network:** only `git fetch`, `git push` (with your approval) and the
   GitHub API through `gh`. It sends nothing anywhere else.
 - **Reviewer agents:** `issue-to-pr-reviewer` (Sonnet) and
@@ -120,6 +120,35 @@ conversation:
 - **Limits:** these rules, the exit checklists and the ledger are
   followed by the model; they aren't enforced by code. Watch the first
   few runs, and treat the approval gate as a real review.
+
+## Workflow data folder
+
+On its first run, the skill asks whether to keep its workflow data
+(ledgers, PR-body defaults and review stats) in a folder outside your
+repositories, `~/.issue-to-pr/<owner>/<repo>/` by default. That folder is
+shared by every clone of the same repository, so review stats build up
+across clones. Your choices:
+- **Yes:** it uses the folder (or another one you name). Add the folder
+  to Claude Code's allowed directories (`/add-dir <folder>`, or
+  `additionalDirectories` in settings) so it doesn't ask permission each
+  run.
+- **Not now:** it keeps data in the repository's `.git/issue-to-pr/` and
+  asks again next run.
+- **Not this repo** or **Not any repo:** it keeps data in `.git/` and never
+  asks again, unless you ask for the data folder yourself while the
+  skill is running.
+
+Your answer is kept in `~/.config/issue-to-pr/config.json`, or for "Not
+this repo" in that repository's `.git/issue-to-pr/config.json`. Ledgers
+contain issue text and your quoted answers, so think twice before
+putting the folder somewhere synced.
+
+At the end of each run, the skill appends a review-stats entry: which
+review goals ran and what they found. At the start of the next run in
+the same repository, it checks how earlier PRs fared (maintainer change
+requests, CI results, reverts) with read-only `gh` calls. This is
+collected for a future option that adapts the review budget to each
+repository; for now it's only reported.
 
 ## Contributing to other projects
 
@@ -183,7 +212,7 @@ passed.
 - **Reviewers can't be given a model or effort level:** it says so at
   the budget check-in and doesn't substitute silently.
 - **A long run lost track after compaction:** it rebuilds from the ledger
-  in `.git/issue-to-pr/`. If the ledger is missing, it tells you.
+  in the workflow data folder. If the ledger is missing, it tells you.
 
 ## Changelog and license
 

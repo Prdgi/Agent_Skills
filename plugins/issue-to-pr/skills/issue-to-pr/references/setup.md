@@ -80,8 +80,62 @@ Where an optional skill disagrees with this skill, this skill wins.
 Never quietly work around anything else that's missing or unclear; ask
 me.
 
+## Workflow data
+Decide RUNDATA before creating the ledger.
+
+The decision is kept in two small files that hold nothing else:
+- `~/.config/issue-to-pr/config.json`: `{"data_dir": "<folder>"}` once I
+  opt in, or `{"data_dir": null, "never_ask": true}` if I said "Not any
+  repo"
+- `$(git rev-parse --git-dir)/issue-to-pr/config.json`:
+  `{"never_ask": true}` if I said "Not this repo"
+
+Then:
+1. If I opted in: RUNDATA is `<data_dir>/<owner>/<repo>/`, keyed by the
+   UPSTREAM repository so every clone of it shares one folder. Create it
+   if needed. If it can't be reached (e.g. an unmounted drive), use
+   `$(git rev-parse --git-dir)/issue-to-pr/` for this run, say so, and
+   at the end of the run offer to copy this run's files across.
+2. If either file says never ask: RUNDATA is
+   `$(git rev-parse --git-dir)/issue-to-pr/`. Don't mention the data
+   folder.
+3. Otherwise, ask me once, with the multiple-choice question tool:
+   "Store workflow data (ledgers, PR-body defaults, review stats) in a
+   folder outside your repos, shared by every clone of this repository?
+   Ledgers include issue text and my quoted answers; a synced folder
+   would copy them off this machine." Options:
+   - "Yes, use ~/.issue-to-pr/" (I may give another folder instead).
+     Write the global config, tell me how to stop Claude Code asking
+     permission for the folder (`/add-dir <folder>`, or
+     `additionalDirectories` in settings), and if this repo has files in
+     `.git/issue-to-pr/`, offer to move them across (move only with my
+     approval).
+   - "Not now": use `.git/issue-to-pr/` for this run; ask again next
+     run. Write nothing.
+   - "Not this repo": write the repo config; use `.git/issue-to-pr/`.
+   - "Not any repo": write the global config; use `.git/issue-to-pr/`.
+   After "Not this repo" or "Not any repo", tell me: "I won't ask about
+   this again for <this repo / any repo>. If you want it later, ask me
+   for it while this skill is running."
+4. Those two answers are binding until I ask for the data folder myself
+   during a run. Never raise it again on your own, in any form.
+
 ## Ledger
-Create the ledger (see SKILL.md) and record ISSUES, BASE and BASE_SHA.
+Create the ledger in RUNDATA (see SKILL.md) and record ISSUES, BASE,
+BASE_SHA and RUNDATA.
+
+## Outcomes of earlier runs
+If `RUNDATA/review-stats.md` exists, find its entries with a PR URL and
+no outcome entry yet, or whose PR was still open when last checked. For
+each, look up with read-only `gh` calls:
+- the PR's state (open, merged, closed without merging)
+- reviews requesting changes, and what they asked for
+- the conclusion of CI checks on its last commit
+- later issues or PRs that reference it as broken or revert it
+Append one outcome entry per PR, naming which review goal's area each
+problem falls in (e.g. Correctness, Test quality, a trigger focus) or
+"none". Don't change anything else, and don't act on the results yet;
+summarise them in one or two lines in the setup summary.
 
 ## Exit checklist (print with evidence, copy into the ledger)
 - [ ] Setup summary printed
@@ -91,4 +145,7 @@ Create the ledger (see SKILL.md) and record ISSUES, BASE and BASE_SHA.
       quoted>, CLA, commit conventions, AI policy, other steps; or none
 - [ ] Working tree clean: <`git status` output>
 - [ ] Required tools present; optional skills found or fallback noted
+- [ ] Workflow data: RUNDATA <path>; opted in, declined (this repo / any
+      repo, not asked), or asked with my answer quoted
+- [ ] Outcomes of earlier runs: <n> PRs checked, summary; or none
 - [ ] Ledger created at <path>
