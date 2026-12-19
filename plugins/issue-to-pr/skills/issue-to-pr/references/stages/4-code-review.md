@@ -34,7 +34,12 @@ run.
 ## After the reviews
 1. Mark each finding accepted or rejected, with a one-line reason. A
    rejected blocker, or any blocker marked "wrong approach": stop and ask
-   me.
+   me. A finding of any severity that changes what an acceptance
+   criterion means, or shows the evidence covers less than its wording
+   (for example, a limit that differs from what "as for built-in types"
+   implies): stop and ask me now, with the evidence and your
+   recommendation. Record my answer in the decisions log. Don't accept
+   it "for PR wording" or carry it to the gate.
 2. Fix accepted blockers and should-fixes, but only where the fix stays
    within the approved plan (a trivial amendment at most). A fix that
    adds behaviour, changes a public interface or acceptance criteria, or
@@ -69,4 +74,6 @@ run.
 - [ ] Fixes within the plan: commits <shas>; plan changes approved by me
       (quoted), or none
 - [ ] Build, tests and extra checks re-run after fixes: <status each>
+- [ ] Findings that reinterpret a criterion: each decided by me
+      (quoted), or none
 - [ ] Open blockers: none

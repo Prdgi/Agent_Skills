@@ -4,6 +4,28 @@ Versions follow semantic versioning: a minor version changes how the
 skill is invoked or what it asks of you; a patch version fixes or
 clarifies without changing that.
 
+## 0.7.0
+- A third high-risk review option, C (small diff): no plan reviewers
+  (the user reviews the plan) and one Sonnet plus one Opus reviewer at
+  code review. Recommended for changes of about five files and 100 lines
+  or fewer.
+- Before drafting the PR body, the user chooses its sections from a
+  checkbox list, pre-ticked from the run, and can save the choices as
+  per-repository defaults. "Candidate issues" is a standard optional
+  section.
+- Decisions that are the user's (invariant I8) each need an explicit
+  answer when they arise; a broader approval such as "Approve PR" never
+  answers one. A finding that reinterprets an acceptance criterion
+  stops the run at that stage.
+- The PR body is checked against the ledger before the approval gate.
+- The public API/ABI trigger no longer fires for inline or template body
+  changes alone in header-only libraries.
+- Reviewers end each report with the files and inputs they inspected.
+- A candidate issue is recommended for dropping only when an open issue
+  already covers it.
+- Checklist items satisfied by equivalent means are ticked only with a
+  note saying what was done.
+
 ## 0.6.0
 - PR body rewritten for reviewers: Key points, What and why, Decisions
   worth a look (each with a closed block of evidence, notes and

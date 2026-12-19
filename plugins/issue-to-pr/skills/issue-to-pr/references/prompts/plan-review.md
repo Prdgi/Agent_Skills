@@ -23,6 +23,9 @@ Approach goal are in trigger-focus.md.
   existing pattern (cite it), or harder to maintain in a way you can
   name. A design you would merely prefer is not a finding.
 - If you find nothing, say "No findings". Don't invent problems.
+- End your report with "Inspected:", listing the files you read (with
+  line ranges where you read only part) and the inputs you were given
+  that you relied on.
 - Report each goal under its own heading.
 - Anything worth fixing that doesn't belong in this scope goes in a
   separate "Candidate new issues" list, never into the plan. Each entry:

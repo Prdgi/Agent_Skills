@@ -69,6 +69,10 @@ Classify Stage 2 from the files the plan touches, and Stage 4 from
   one Opus reviewer carrying every fired trigger's focus and Approach.
 - HIGH, option B (one per trigger): the base package plus, at each stage,
   one Opus reviewer per fired trigger and one Opus Approach reviewer.
+- HIGH, option C (small diff): no Stage 2 reviewers (I review the plan
+  myself, and the HIGH interview still happens); at Stage 4, one Sonnet
+  reviewer with every selected base goal, plus one Opus reviewer
+  carrying every fired trigger's focus and Approach.
 
 ## Budget check-in
 Held once per run, at the end of Stage 0.
@@ -92,10 +96,16 @@ Review: Stage 2 1 Sonnet; Stage 4 2 Sonnet.
 Runs: now 3 (0 Opus); worst case 7 (0 Opus).
 ```
 
-HIGH risk: show both options, mark option A as recommended, and wait for
-my answer before Stage 1. Recommend option B instead only if the fired
-triggers sit in unrelated parts of the code, so one reviewer would have
-to split its attention, and say why. Example with two triggers:
+HIGH risk: show all three options, mark one as recommended, and wait for
+my answer before Stage 1. Recommend:
+- option C when the change looks small: about five files or fewer and
+  about 100 changed lines or fewer, from the issue and the code it
+  touches. Give your estimate.
+- option B only if the fired triggers sit in unrelated parts of the
+  code, so one reviewer would have to split its attention; say why.
+- option A otherwise.
+If the change turns out larger than your estimate at Stage 2 or 4, say
+so; the budget still binds. Example with two triggers:
 
 ```
 Risk: HIGH. Triggers: concurrency (pool.cpp: new work queue), contract (Pool::submit precondition)
@@ -111,6 +121,11 @@ Option B, one reviewer per trigger:
   Stage 2: 1 Sonnet + 3 Opus (concurrency, contract, approach)
   Stage 4: 2 Sonnet + 3 Opus
   Runs: now 9 (6 Opus); worst case 19 (12 Opus)
+
+Option C, small diff (estimate: 3 files, ~40 lines):
+  Stage 2: none; you review the plan
+  Stage 4: 1 Sonnet (all goals) + 1 Opus (concurrency, contract, approach)
+  Runs: now 2 (1 Opus); worst case 6 (3 Opus)
 ```
 
 Don't estimate tokens. I may pick an option, change the reviewers or

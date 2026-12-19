@@ -11,7 +11,7 @@ extra checks and its own review focus (in
 
 | Trigger | Fires when the plan or diff… | Extra checks | Doesn't fire for |
 |---|---|---|---|
-| Public API / ABI | changes a declaration in a public header, an exported symbol, or the layout, virtual functions, inline bodies or templates of a public type | ABI checker against BASE_SHA, if one runs locally | a `.cpp` change behind an unchanged header; private headers |
+| Public API / ABI | changes a declaration in a public header, an exported symbol, or the layout, virtual functions, inline bodies or templates of a public type | ABI checker against BASE_SHA, if one runs locally | a `.cpp` change behind an unchanged header; private headers; in a header-only library, a change to an inline or template body alone, with no declaration, signature, layout or template-parameter change |
 | C boundary | touches `extern "C"` functions or C headers, or adds a throw path reachable from them | ASan + UBSan | C++ internals whose throw behaviour is unchanged |
 | Concurrency | touches threads, atomics, mutexes, condition variables, thread pools, async callbacks, or state shared between threads | TSan | code documented as single-threaded |
 | Ownership across a boundary | changes who owns or frees a resource across a function or module boundary, custom deleters, or destruction order | ASan with leak checking | RAII or smart pointers used inside one function or class |
