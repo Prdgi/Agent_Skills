@@ -29,7 +29,8 @@ file, so they're fresh when you need them.
    my words quoted), and copy it into the ledger. Don't start the next
    stage while an item is unticked. An item may be "N/A" only with a
    one-line reason.
-4. After compaction or an interruption, read the ledger, then the
+4. After compaction or an interruption, read the ledger (work out
+   RUNDATA from the config files as setup does), then the
    current stage's file, then check the branch and its commits against
    the ledger, before doing anything else.
 
@@ -106,10 +107,17 @@ plan <draft|approved> (+<k> amendments) · tests <state> · open blockers <n> ·
 reviewer runs <used>/<approved> (Opus <used>/<approved>)
 ```
 
+Workflow data folder (RUNDATA): where the ledger, PR-body defaults and
+review stats are kept. Setup decides it (`references/setup.md`,
+"Workflow data"): `~/.issue-to-pr/<owner>/<repo>/` (or the folder I
+chose) if I opted in, otherwise `$(git rev-parse --git-dir)/issue-to-pr/`.
+Either way it's outside the working tree and never committed.
+
 Run-state ledger: one Markdown file per run at
-`$(git rev-parse --git-dir)/issue-to-pr/<first issue>.md`. It is inside
-`.git`, so it's never committed and never touches the working tree; you
-may write it before plan approval. Update it at every stage transition,
+`RUNDATA/ledgers/<first issue>.md`. You may write it before plan
+approval. A ledger from an earlier version, at
+`$(git rev-parse --git-dir)/issue-to-pr/<first issue>.md`, is still
+read. Update it at every stage transition,
 every decision of mine, and every finding disposition. It holds:
 1. ISSUES, BASE_SHA, the branch, and the Approved scope statement
 2. the approved plan, its acceptance-criteria table and plan amendments

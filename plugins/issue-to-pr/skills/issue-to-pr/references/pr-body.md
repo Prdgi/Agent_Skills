@@ -39,7 +39,7 @@ checklist; the note on proceeding despite existing work (when I
 overrode that check); and an AI disclosure (when the project asks for
 one or I did).
 
-If `.git/issue-to-pr/pr-body-defaults.md` exists, pre-tick from it
+If `RUNDATA/pr-body-defaults.md` exists, pre-tick from it
 instead, still leaving out sections that would be empty, and say you
 did. After I answer, ask once whether to save my choices there as the
 defaults for this repository. If the question tool isn't available,

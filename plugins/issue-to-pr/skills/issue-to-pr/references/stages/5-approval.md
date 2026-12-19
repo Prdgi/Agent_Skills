@@ -85,8 +85,19 @@ later, or delete the local branch) and do it only with my approval.
 Never delete a remote branch without my explicit approval.
 
 ## Ending the run
-Remove the baseline worktree (`git worktree remove <path>`) and ask
-whether to delete the ledger.
+1. Append one entry to `RUNDATA/review-stats.md` (create it with a
+   one-line heading if needed). Never rewrite earlier entries. The entry
+   holds: date, ISSUES, the PR URL (or "declined"), risk and triggers,
+   the budget option, runs used and Opus runs used, re-review rounds,
+   and for each review goal and trigger focus that ran: runs, accepted
+   blockers, accepted should-fixes, accepted nits, rejected findings,
+   findings I overturned (rejected by you, accepted by me, or the
+   reverse), and findings that led to one of my decisions.
+2. If this run fell back to `.git/issue-to-pr/` because the data folder
+   couldn't be reached, offer to copy this run's files there.
+3. Remove the baseline worktree (`git worktree remove <path>`) and ask
+   whether to delete the ledger. The review stats are kept either
+   way.
 
 ## Exit checklist (print with evidence, copy into the ledger)
 - [ ] Final checks vs baseline: <each check with status>
@@ -104,4 +115,5 @@ whether to delete the ledger.
 - [ ] PR body sections chosen by me (quoted); PR body matches ledger
 - [ ] Approvals: PR <approved/declined/pending>, each issue <decision>;
       nothing pushed or created without my approval
+- [ ] Review stats entry appended to <path>
 - [ ] Baseline worktree removed; ledger deletion asked
