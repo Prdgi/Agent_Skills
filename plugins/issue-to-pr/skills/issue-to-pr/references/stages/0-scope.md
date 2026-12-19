@@ -8,6 +8,20 @@ any sibling sub-issues. Skim the code they touch, but don't plan yet.
 Rate risk as `references/risk.md` says. If issues in ISSUES conflict or
 duplicate each other, say so before going on.
 
+## Existing work
+For every issue in ISSUES, look for someone already working on it, in
+the upstream repo:
+- open PRs that mention it: `gh pr list --repo <upstream> --state open
+  --search "<n>"`
+- PRs and branches cross-referenced on the issue:
+  `gh api repos/<upstream>/issues/<n>/timeline`
+- assignees, and recent comments claiming the work
+If you find any, stop and show me what you found, with links. Recommend
+the tidiest way to help, usually reviewing or commenting on the existing
+PR rather than opening a second one, and wait. If I tell you to proceed
+anyway, record my reason in the ledger (for example "deliberate
+comparison with #<pr>"); the PR body states it.
+
 ## Is it one scope?
 The issues, taken together, are in scope when they deliver ONE of:
 - one observable behaviour (a feature or a bug fix). Several tests for
@@ -66,6 +80,8 @@ Hold the budget check-in from `references/reviewers.md`.
 
 ## Exit checklist (print with evidence, copy into the ledger)
 - [ ] Issues read, with comments, parents and siblings: <numbers>
+- [ ] Existing work: none found (searches run), or what I decided
+      (quoted) and my reason
 - [ ] Scope: <kind>, or the Approved scope statement, or the split
       outcome (run ends)
 - [ ] Risk: <triggers, each with file and reason, or LOW>; worst

@@ -4,6 +4,24 @@ Versions follow semantic versioning: a minor version changes how the
 skill is invoked or what it asks of you; a patch version fixes or
 clarifies without changing that.
 
+## 0.6.0
+- PR body rewritten for reviewers: Key points, What and why, Decisions
+  worth a look (each with a closed block of evidence, notes and
+  alternatives), an optional benchmark, then Behaviours addressed and
+  Acceptance criteria in closed blocks. No risk ratings, pending-CI
+  checks or workflow vocabulary in the PR.
+- A decisions log in the ledger records who made each decision; the PR
+  shows the user's decisions first, then any a reviewer could question.
+- Stage 0 searches for existing PRs, claims and assignees on the issue,
+  and recommends helping there; if the user proceeds anyway, the PR
+  says so.
+- Contributing upstream: fork detection, PRs against the upstream
+  project, pushes only to the user's fork, and the project's
+  contribution rules (sign-off, CLA, commit conventions, AI policy).
+  Commits are signed off only after the user confirms.
+- Every approved risk trigger is checked against the diff at each
+  re-rate, and removal is proposed for any that no longer fire.
+
 ## 0.5.2
 - The acceptance-criteria table states exactly what each verification
   establishes; criteria whose wording claims more get narrower wording

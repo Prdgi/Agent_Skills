@@ -28,8 +28,10 @@ Use /tdd if installed; this skill wins where they differ.
 2. Green: write the minimum code to pass.
 3. Refactor: tidy the code you just wrote, with tests passing. Cleanup of
    code outside the plan goes to candidate new issues, not this diff.
-4. Commit locally, with a message referencing the issue(s) it serves.
-   Never push.
+4. Commit locally, with a message referencing the issue(s) it serves
+   and following the repo's commit conventions. If I confirmed sign-off
+   at setup, commit with `git commit -s`; otherwise never add a
+   `Signed-off-by` line. Never push.
 If the behaviour already exists and the test passes straight away, don't
 fake a red step. Record it.
 
