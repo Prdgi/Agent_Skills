@@ -38,8 +38,20 @@ rejected (from the plan; say if that changed), what it assumes, how it
 behaves when things fail, and what else it affects. Back every claim
 about behaviour with a test name or a file:line.
 
+## Before the gate
+1. Pending decisions: if any decision of mine under I8 is still open
+   (for example a narrower reading of a criterion), ask me for each one
+   now, on its own, with evidence and your recommendation. Don't go on
+   until every one is answered.
+2. Read `references/pr-body.md` and ask me which sections to include, as
+   it says. Draft the body only after I answer.
+3. Consistency check: compare the drafted PR body with the ledger, line
+   by line, for every criterion result, decision, test result and check
+   status. Any mismatch is fixed in the body before the gate. Note
+   "PR body matches ledger" in the exit checklist.
+
 ## Approval gate
-Read `references/pr-body.md` now, then show me, in one message:
+Show me, in one message:
 - the status block (with reviewer runs used against the budget) and the
   explanation
 - fixes made, findings rejected and why, plan gaps, plan amendments
@@ -51,9 +63,11 @@ Read `references/pr-body.md` now, then show me, in one message:
 - final checks and definition-of-done status
 - candidate new issues from Stages 2 and 4, merged with duplicates
   removed and checked against open issues (`gh issue list --search`),
-  each with a recommendation to open, drop, or add to an existing issue.
-  When two candidates merge, keep the higher priority and combine the
-  evidence from both.
+  each with a recommendation to open, drop, note in the PR, or add to an
+  existing issue. Recommend dropping only when a linked open issue
+  already covers the candidate (cite it); a related or closed issue is
+  not a duplicate. When two candidates merge, keep the higher priority
+  and combine the evidence from both.
 - the drafted PR title and body, built as `references/pr-body.md` says
 
 Then wait. Approvals are separate:
@@ -80,10 +94,14 @@ whether to delete the ledger.
 - [ ] Every acceptance criterion reconciled with a verdict and
       evidence; each narrower interpretation decided by me (quoted), or
       none
+- [ ] Every I8 decision answered explicitly by me (quoted), none
+      bundled into another approval
 - [ ] Explanation: every behaviour claim backed by a test or file:line
 - [ ] `references/pr-body.md` read; "Closes" or "Refs" decided per issue
       with reason
-- [ ] Candidate issues deduplicated against open issues
+- [ ] Candidate issues deduplicated against open issues; any "drop"
+      cites the open issue that covers it
+- [ ] PR body sections chosen by me (quoted); PR body matches ledger
 - [ ] Approvals: PR <approved/declined/pending>, each issue <decision>;
       nothing pushed or created without my approval
 - [ ] Baseline worktree removed; ledger deletion asked

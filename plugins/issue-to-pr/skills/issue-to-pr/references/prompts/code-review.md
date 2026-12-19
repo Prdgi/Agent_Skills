@@ -30,6 +30,9 @@ Approach goal are in trigger-focus.md.
 - If you were given previously rejected findings, don't raise them again
   unless you have new evidence; then say what is new.
 - If you find nothing, say "No findings". Don't invent problems.
+- End your report with "Inspected:", listing the files you read (with
+  line ranges where you read only part) and the inputs you were given
+  that you relied on.
 - Report each goal under its own heading.
 - Problems in unchanged code go in "Candidate new issues": title;
   problem; evidence (file:line); why it's out of scope; priority; and,

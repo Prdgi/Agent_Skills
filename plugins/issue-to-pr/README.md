@@ -83,8 +83,9 @@ going over it.
 
 Typical figures:
 - Low risk: 3 reviewer runs, all Sonnet (7 at most, with re-reviews)
-- High risk, two triggers: 5 runs, 2 on Opus (11 at most), or more if
-  you choose one reviewer per trigger
+- High risk, small change (option C): 2 runs, 1 on Opus (6 at most)
+- High risk, two triggers (option A): 5 runs, 2 on Opus (11 at most), or
+  more if you choose one reviewer per trigger (option B)
 
 ## What it runs, writes and sends
 
@@ -99,7 +100,8 @@ conversation:
   locally; a baseline worktree at the base commit, in a folder outside
   your repository, removed at the end of the run; a run-state ledger at
   `.git/issue-to-pr/<issue>.md`, which is never committed, and which it
-  asks before deleting.
+  asks before deleting; and, if you choose to save them,
+  your PR-body section defaults at `.git/issue-to-pr/pr-body-defaults.md`.
 - **Network:** only `git fetch`, `git push` (with your approval) and the
   GitHub API through `gh`. It sends nothing anywhere else.
 - **Reviewer agents:** `issue-to-pr-reviewer` (Sonnet) and
@@ -134,8 +136,10 @@ or claims on the issue and recommends helping there instead.
 The PR is written for the reviewer: a few key points, what and why, the
 decisions worth a look (with evidence and alternatives in collapsed
 blocks), and the behaviours and acceptance criteria in collapsed blocks.
-The full record of the run stays with you, at the approval gate and in
-the ledger.
+Before it's drafted, you choose which sections to include from a
+checkbox list, and can save your choices as the defaults for that
+repository. The full record of the run stays with you, at the approval
+gate and in the ledger.
 
 ## Repository conventions (all optional)
 

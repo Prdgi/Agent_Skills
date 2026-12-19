@@ -75,7 +75,10 @@ I8. These decisions are mine; present them with evidence and a
     proceeding despite existing work on the issue, proposed acceptance
     criteria, accepting a narrower interpretation of a criterion,
     rejected blockers, "wrong approach" blockers, removing a risk
-    trigger, signing off commits, and anything on GitHub.
+    trigger, signing off commits, and anything on GitHub. Each needs
+    its own explicit answer from me, asked when it arises. A broader
+    approval (of a plan, a PR, a body) never answers one, and nothing
+    that depends on a pending decision goes ahead.
 I9. Risk triggers can only be added before Stage 4. Removing one needs
     my approval, at Stage 4.
 I10. Never skip a stage file or an exit checklist. If a step looks
