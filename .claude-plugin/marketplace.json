@@ -1,0 +1,15 @@
+{
+  "name": "prdgi",
+  "description": "Claude Code plugins by Prdgi.",
+  "owner": {
+    "name": "Prdgi",
+    "url": "https://github.com/Prdgi"
+  },
+  "plugins": [
+    {
+      "name": "issue-to-pr",
+      "source": "./plugins/issue-to-pr",
+      "description": "Takes one or more GitHub issues in a C or C++ repository to a single reviewed pull request, with a binding reviewer budget and nothing pushed or created on GitHub without approval."
+    }
+  ]
+}
