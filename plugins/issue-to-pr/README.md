@@ -162,9 +162,15 @@ or claims on the issue and recommends helping there instead.
 
 ## The PR description
 
-The PR is written for the reviewer: a few key points, what and why, the
-decisions worth a look (with evidence and alternatives in collapsed
-blocks), and the behaviours and acceptance criteria in collapsed blocks.
+The PR is written for the reviewer. It opens with up to three key
+points, then "Why and what", the tests written first (when there are
+any), and the decisions worth a look. Key points, decisions and
+candidate issues are each a collapsed item whose one-line claim is the
+summary, so a reviewer can skim the claims and expand only what they
+want. The template checklist (under "PR checklist" when the repo has no
+definition of done), calculated acceptance criteria, behaviours
+addressed, any benchmark and any candidate issues follow. See
+`skills/issue-to-pr/references/pr-body-example.md` for an example.
 Before it's drafted, you choose which sections to include from a
 checkbox list, and can save your choices as the defaults for that
 repository. The full record of the run stays with you, at the approval
