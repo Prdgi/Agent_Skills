@@ -33,6 +33,11 @@ file, so they're fresh when you need them.
    RUNDATA from the config files as setup does), then the
    current stage's file, then check the branch and its commits against
    the ledger, before doing anything else.
+5. Whenever you load an optional skill (such as /tdd or
+   /cpp-coding-standards), re-read this skill's rules for the current
+   step before acting on it. Its instructions arrive fresher than this
+   skill's and will otherwise win; where the two disagree, this skill's
+   rules apply.
 
 | Stage | File | What it does | Waits for me |
 |---|---|---|---|

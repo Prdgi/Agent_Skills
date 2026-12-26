@@ -74,9 +74,11 @@ one place it is copied is the PR body, from BASE_SHA.
 
 ## Tools
 `git`, `gh` and subagents are required; if any is missing, stop.
-/tdd, /grill-with-docs, /grilling and /cpp-coding-standards are
-optional: where one is missing, use this skill's fallback and say so.
-Where an optional skill disagrees with this skill, this skill wins.
+/tdd and /cpp-coding-standards are optional: where one is missing, use
+this skill's fallback and say so. If I ask you to grill me on something
+outside the plan interview, use /grilling if it's installed. Where an
+optional skill disagrees with this skill, this skill wins; see SKILL.md,
+"How to run this skill", step 5.
 Never quietly work around anything else that's missing or unclear; ask
 me.
 

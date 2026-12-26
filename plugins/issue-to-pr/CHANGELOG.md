@@ -4,6 +4,19 @@ Versions follow semantic versioning: a minor version changes how the
 skill is invoked or what it asks of you; a patch version fixes or
 clarifies without changing that.
 
+## 0.9.1
+- The high-risk plan interview is run by the skill itself instead of
+  `/grilling` or `/grill-with-docs`: one question per decision, options
+  in a neutral order with their evidence, no recommended option, and no
+  option answering several questions at once. This overrides the
+  question tool's own guidance to mark a recommended option.
+- After loading any optional skill, the agent re-reads this skill's
+  rules for the current step, so a fresher instruction can't override
+  them.
+- `/grilling` is used when the user asks to be grilled.
+- Stage 2's exit checklist quotes each interview question with its
+  answer.
+
 ## 0.9.0
 - PR body: key points, decisions and candidate issues are collapsed
   items, each with its one-line claim (or proposed issue title) in bold

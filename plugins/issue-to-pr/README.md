@@ -199,10 +199,14 @@ gate and in the ledger.
 ## Optional companion skills
 
 If installed, the skill uses `/tdd` for the test-first loop and
-`/grill-with-docs` or `/grilling` for the high-risk plan interview, from
-Matt Pocock's skills collection, and
-`/cpp-coding-standards` for review standards. Without them, it uses its
-own built-in steps and tells you so.
+`/cpp-coding-standards` for review standards. If you ask it to grill you
+on something, it uses `/grilling`. These come from Matt Pocock's skills
+collection, apart from `/cpp-coding-standards`. Without them, it uses
+its own built-in steps and tells you so.
+
+The high-risk plan interview is run by the skill itself, not
+`/grilling`, because that interview must never suggest an answer: you're
+judging the agent's own plan.
 
 ## Platform notes
 
