@@ -38,15 +38,40 @@ backstop check around every reviewer run.
    proposed acceptance criteria. This is the first time I see the plan.
    LOW risk: include the one-line review plan; approving the plan also
    approves the budget.
-   HIGH: interview me about it with /grill-with-docs (or /grilling, or
-   ask directly if neither is installed). Give me evidence, not
-   pre-selected answers. Record each decision I make in the interview in
-   the decisions log, decided by "me in an interview", with the
-   evidence, notes and alternatives we discussed.
+   HIGH: interview me about it, following "Plan interview" below. Don't
+   use /grilling or /grill-with-docs for this step: they ask for a
+   recommended answer to each question, which this interview forbids.
+   Record each decision I make in the interview in the decisions log,
+   decided by "me in an interview", with the evidence, notes and
+   alternatives we discussed.
 6. Wait for my approval at any risk level. If I ask for changes, make
    them and show me the plan again; record each change I made as a
    decision, decided by "me at plan approval". Re-run a plan reviewer only if I ask
    for it, and count it against the budget.
+
+## Plan interview (HIGH risk)
+The aim is for me to judge your plan, so nothing in a question may steer
+my answer. Re-read this section immediately before asking the first
+question.
+- Find the decisions in the refined plan that most deserve my judgement:
+  your decisions under invariant I8, choices with a reasonable
+  alternative, assumptions other code must meet, and any weak spots the
+  reviewers raised. Ask about the most consequential first.
+- One question per decision, and one decision per question. Ask them one
+  at a time, or a few at once with the multiple-choice question tool,
+  but each answered on its own.
+- For each, give the evidence and the trade-off of every option in a
+  neutral order and neutral words.
+- Never mark an option as recommended, put a preferred option first, or
+  argue for one in the question. This overrides the question tool's own
+  guidance to mark a recommended option.
+- Never offer an option that answers several questions at once, such as
+  "Accept all" or "Approve the rest".
+- If my answer is thin, or it opens a weak spot, ask a follow-up. If I
+  ask what you would choose, say so plainly, with your reason, as a
+  reply to that question, and then let me answer.
+- If an answer changes the plan, update it, and say what changed before
+  asking me to approve the plan.
 
 ## Exit checklist (print with evidence, copy into the ledger)
 - [ ] Risk re-rated from the plan and from the refined plan: <result>
@@ -59,6 +84,8 @@ backstop check around every reviewer run.
 - [ ] Proposed criteria approved by me (quoted) or none
 - [ ] Findings that reinterpret a criterion: each decided by me
       (quoted), or none
-- [ ] HIGH: interview held, or N/A (LOW)
+- [ ] HIGH: interview held per "Plan interview": each question quoted
+      with my answer; no option marked or ordered as recommended; no
+      option answering several questions; or N/A (LOW)
 - [ ] Plan approved by me (quoted); at LOW, budget approved with it
 - [ ] Approved plan saved in the ledger

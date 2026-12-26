@@ -1,6 +1,6 @@
 {
   "name": "issue-to-pr",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Takes one or more GitHub issues in a C or C++ repository to a single reviewed pull request: scope check, risk triggers with a binding reviewer budget, plan review before approval, test-first implementation, trigger-specific checks against a baseline, read-only code review, and one approval gate. Nothing is pushed or created on GitHub without approval.",
   "author": {
     "name": "Prdgi",
