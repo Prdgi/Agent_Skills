@@ -4,6 +4,26 @@ Versions follow semantic versioning: a minor version changes how the
 skill is invoked or what it asks of you; a patch version fixes or
 clarifies without changing that.
 
+## 0.9.0
+- PR body: key points, decisions and candidate issues are collapsed
+  items, each with its one-line claim (or proposed issue title) in bold
+  as the summary. The "Key points" heading is gone.
+- "What and why" is now "Why and what". A new "Tests written first"
+  section, only when tests were added or changed, sits above
+  "Decisions worth a look"; in other projects it follows their
+  template's position.
+- New order after the decisions: template checklist and definition of
+  done (under "PR checklist" when there's no definition of done),
+  "Calculated acceptance criteria" (renamed), "Behaviours addressed",
+  Benchmark, then Candidate issues.
+- Candidate issues list the concern and evidence only.
+- Formatting rule for collapsed items: HTML inside `<summary>`,
+  Markdown with backticks below it, with the blank lines and
+  indentation GitHub needs.
+- Section checkboxes regrouped to match; the comparison with an existing
+  PR is part of the always-included existing-work note.
+- Added `references/pr-body-example.md`.
+
 ## 0.8.0
 - Optional workflow data folder, `~/.issue-to-pr/<owner>/<repo>/` by
   default, shared by every clone of a repository, for ledgers, PR-body
